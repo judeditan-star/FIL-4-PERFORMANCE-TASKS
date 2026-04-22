@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Filipino 4 - Performance Tasks</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'dturq': '#008B8B',       /* Dark Turquoise */
+                        'dturq-dark': '#006B6B',  /* Darker Turquoise for hover */
+                        'dturq-light': '#E0F2F2', /* Very light turquoise for backgrounds */
+                    },
+                    fontFamily: {
+                        'sans': ['Poppins', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #f8fafc;
+            background-image: radial-gradient(#008B8B 0.5px, transparent 0.5px), radial-gradient(#008B8B 0.5px, #f8fafc 0.5px);
+            background-size: 20px 20px;
+            background-position: 0 0, 10px 10px;
+            background-attachment: fixed;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .pt-card {
+            transition: all 0.3s ease;
+        }
+
+        .pt-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 139, 139, 0.3);
+        }
+
+        /* Custom Scrollbar for the details section */
+        .details-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .details-scroll::-webkit-scrollbar-track {
+            background: #f1f1f1; 
+            border-radius: 4px;
+        }
+        .details-scroll::-webkit-scrollbar-thumb {
+            background: #008B8B; 
+            border-radius: 4px;
+        }
+        .details-scroll::-webkit-scrollbar-thumb:hover {
+            background: #006B6B; 
+        }
+    </style>
+</head>
+<body class="text-gray-800 antialiased min-h-screen flex flex-col items-center py-10">
+
+    <div class="w-full max-w-5xl px-4">
+        
+        <!-- Header Section -->
+        <header class="text-center mb-12 bg-white p-8 rounded-3xl shadow-lg border-t-8 border-dturq relative overflow-hidden">
+            <div class="absolute top-0 right-0 -mt-4 -mr-4 w-24 h-24 bg-dturq rounded-full opacity-20 blur-xl"></div>
+            <div class="absolute bottom-0 left-0 -mb-4 -ml-4 w-32 h-32 bg-dturq rounded-full opacity-10 blur-xl"></div>
+            
+            <h1 class="text-4xl md:text-5xl font-bold text-dturq mb-3 relative z-10">
+                <i class="fa-solid fa-book-open-reader mr-3"></i>Filipino 4
+            </h1>
+            <p class="text-lg text-gray-600 font-medium relative z-10">Koleksyon ng mga Performance Task</p>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <nav class="flex flex-wrap justify-center gap-4 mb-10" role="tablist">
+            <button id="btn-term1" class="tab-btn active px-8 py-3 rounded-full font-bold text-lg transition-all duration-300 shadow-md bg-dturq text-white hover:bg-dturq-dark" onclick="switchTab('term1')">
+                <i class="fa-solid fa-flag-checkered mr-2"></i> Termino 1
+            </button>
+            <button id="btn-term2" class="tab-btn px-8 py-3 rounded-full font-bold text-lg transition-all duration-300 shadow-md bg-white text-dturq hover:bg-dturq-light border-2 border-transparent hover:border-dturq" onclick="switchTab('term2')">
+                <i class="fa-solid fa-fire mr-2"></i> Termino 2
+            </button>
+            <button id="btn-term3" class="tab-btn px-8 py-3 rounded-full font-bold text-lg transition-all duration-300 shadow-md bg-white text-dturq hover:bg-dturq-light border-2 border-transparent hover:border-dturq" onclick="switchTab('term3')">
+                <i class="fa-solid fa-trophy mr-2"></i> Termino 3
+            </button>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="bg-transparent">
+
+            <!-- TERMINO 1 CONTENT -->
+            <section id="term1" class="tab-content active">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- PT 1 -->
+                    <div class="pt-card bg-white rounded-2xl overflow-hidden shadow-lg border border-gray-100 flex flex-col h-full">
+                        <div class="bg-dturq p-4 text-white flex items-center justify-between">
+                            <h3 class="font-bold text-xl">Performance Task 1</h3>
+                            <span class="bg-white text-dturq text-xs font-bold px-3 py-1 rounded-full">Termino 1</span>
+                        </div>
+                        <div class="p-6 flex-grow flex flex-col">
+                            <h4 class="text-xl font-bold text-gray-800 mb-4">Gawaing Pagganap 1: <br><span class="text-dturq text-lg">Dito Sa Amin: Isang Araw na Pasilip sa Kulturang Pinoy</span></h4>
+                            
+                            <div class="bg-dturq-light p-4 rounded-xl flex-grow mb-6 details-scroll overflow-y-auto max-h-[20rem]">
+                                <div class="mb-4">
+                                    <h5 class="font-bold text-gray-800"><i class="fa-solid fa-list-check text-dturq mr-2"></i> Panuto:</h5>
+                                    <p class="text-gray-700 mt-1 leading-relaxed text-sm">Kayo ay naatasang bumuo ng 3-5 minutong bidyo tungkol sa isang araw sa inyong buhay na nagpapakita ng kawili-wiling pangyayari at naglalarawan sa isang lokal o rehiyonal na karanasan. Mahalagang maipamalas dito ang wastong tono, intonasyon, diin, at antala. Ang bidyo ay lalagyan ng subtitle. Mahalagang maipakita ang wastong mekaniks sa pagsulat, partikular ang wastong gamit ng pang-uri, bahagi, uri, ayos ng pangungusap. Ia-upload ang bidyo sa Google Drive link na ibibigay ng guro.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-auto">
+                                <h5 class="font-bold text-gray-800 mb-2">
+                                    <a href="https://drive.google.com/file/d/1ffhw2HlCe1T04eDNAcNLuu1asOoBKDak/preview" target="_blank" class="hover:text-red-500 transition-colors group cursor-pointer" title="Buksan ang PDF sa buong pahina">
+                                        <i class="fa-solid fa-file-pdf text-red-500 mr-2 group-hover:scale-110 transition-transform"></i> Tingnan ang PDF: <i class="fa-solid fa-up-right-from-square text-xs ml-1 opacity-50 group-hover:opacity-100"></i>
+                                    </a>
+                                </h5>
+                                <div class="w-full bg-white rounded-lg border-2 border-dturq p-1 shadow-sm mb-4">
+                                    <iframe src="https://drive.google.com/file/d/1ffhw2HlCe1T04eDNAcNLuu1asOoBKDak/preview" width="100%" height="400" type="application/pdf" frameborder="0" class="rounded">
+                                        Ang iyong browser ay hindi sumusuporta sa mga PDF. <a href="https://drive.google.com/file/d/1ffhw2HlCe1T04eDNAcNLuu1asOoBKDak/preview" class="text-blue-500 underline">I-download ang PDF dito</a>.
+                                    </iframe>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PT 2 -->
+                    <div class="pt-card bg-white rounded-2xl overflow-hidden shadow-lg border border-gray-100 flex flex-col h-full">
+                        <div class="bg-dturq p-4 text-white flex items-center justify-between">
+                            <h3 class="font-bold text-xl">Performance Task 2</h3>
+                            <span class="bg-white text-dturq text-xs font-bold px-3 py-1 rounded-full">Termino 1</span>
+                        </div>
+                        <div class="p-6 flex-grow flex flex-col">
+                            <h4 class="text-xl font-bold text-gray-800 mb-4">Gawaing Pagganap 2: <br><span class="text-dturq text-lg">Dito Sa Amin: Isang Araw na Pasilip sa Kulturang Pinoy</span></h4>
+                            
+                            <div class="bg-dturq-light p-4 rounded-xl flex-grow mb-6 details-scroll overflow-y-auto max-h-[20rem]">
+                                <div class="mb-4">
+                                    <h5 class="font-bold text-gray-800"><i class="fa-solid fa-list-check text-dturq mr-2"></i> Panuto:</h5>
+                                    <p class="text-gray-700 mt-1 leading-relaxed text-sm">Kayo ay naatasang bumuo ng 3-5 minutong bidyo tungkol sa isang araw sa inyong buhay na nagpapakita ng kawili-wiling pangyayari at naglalarawan sa isang lokal o rehiyonal na karanasan. Mahalagang maipamalas dito ang wastong tono, intonasyon, diin, at antala. Ang bidyo ay lalagyan ng subtitle. Mahalagang maipakita ang wastong mekaniks sa pagsulat, partikular ang wastong gamit ng pang-uri, bahagi, uri, ayos ng pangungusap. Ia-upload ang bidyo sa Google Drive link na ibibigay ng guro.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-auto">
+                                <h5 class="font-bold text-gray-800 mb-2">
+                                    <a href="https://drive.google.com/file/d/1ffhw2HlCe1T04eDNAcNLuu1asOoBKDak/preview" target="_blank" class="hover:text-red-500 transition-colors group cursor-pointer" title="Buksan ang PDF sa buong pahina">
+                                        <i class="fa-solid fa-file-pdf text-red-500 mr-2 group-hover:scale-110 transition-transform"></i> Tingnan ang PDF: <i class="fa-solid fa-up-right-from-square text-xs ml-1 opacity-50 group-hover:opacity-100"></i>
+                                    </a>
+                                </h5>
+                                <div class="w-full bg-white rounded-lg border-2 border-dturq p-1 shadow-sm mb-4">
+                                    <iframe src="https://drive.google.com/file/d/1ffhw2HlCe1T04eDNAcNLuu1asOoBKDak/preview" width="100%" height="400" type="application/pdf" frameborder="0" class="rounded">
+                                        Ang iyong browser ay hindi sumusuporta sa mga PDF. <a href="https://drive.google.com/file/d/1ffhw2HlCe1T04eDNAcNLuu1asOoBKDak/preview" class="text-blue-500 underline">I-download ang PDF dito</a>.
+                                    </iframe>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TERMINO 2 CONTENT -->
+            <section id="term2" class="tab-content">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- PT 1 -->
+                    <div class="pt-card bg-white rounded-2xl overflow-hidden shadow-lg border border-gray-100 flex flex-col h-full">
+                        <div class="bg-dturq p-4 text-white flex items-center justify-between">
+                            <h3 class="font-bold text-xl">Performance Task 1</h3>
+                            <span class="bg-white text-dturq text-xs font-bold px-3 py-1 rounded-full">Termino 2</span>
+                        </div>
+                        <div class="p-6 flex-grow flex flex-col">
+                            <h4 class="text-xl font-bold text-gray-800 mb-4">Gawaing Pagganap 1: <br><span class="text-dturq text-lg">Ang Aking Talambuhay</span></h4>
+                            
+                            <div class="bg-dturq-light p-4 rounded-xl flex-grow mb-6 details-scroll overflow-y-auto max-h-[20rem]">
+                                <div class="mb-4">
+                                    <h5 class="font-bold text-gray-800"><i class="fa-solid fa-list-check text-dturq mr-2"></i> Panuto:</h5>
+                                    <p class="text-gray-700 mt-1 leading-relaxed text-sm">Kayo ay naatasang bumuo ng isang talambuhay ng sarili na hindi bababa sa tatlong talata at dalawang pahina. Ito ay kinakailangang magpakita ng mga totoong impormasyon at pangyayari sa iyong buhay simula pagkasilang hanggang sa kasalukuyan. Mahalagang maipamalas sa isusulat na talambuhay ng sarili ang wastong gamit ng pangatnig, kayarian ng pangungusap, at panghalip. Gayondin, mahalagang maisulat ito nang may wastong mekaniks sa pagsulat, partikular ang wastong gamit ng bantas at kapitalisasyon.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-auto">
+                                <h5 class="font-bold text-gray-800 mb-2">
+                                    <a href="https://drive.google.com/file/d/1I3AE7uYIbF5KGu1dgYiqUucuj9J9vDUu/preview" target="_blank" class="hover:text-red-500 transition-colors group cursor-pointer" title="Buksan ang PDF sa buong pahina">
+                                        <i class="fa-solid fa-file-pdf text-red-500 mr-2 group-hover:scale-110 transition-transform"></i> Tingnan ang PDF: <i class="fa-solid fa-up-right-from-square text-xs ml-1 opacity-50 group-hover:opacity-100"></i>
+                                    </a>
+                                </h5>
+                                <div class="w-full bg-white rounded-lg border-2 border-dturq p-1 shadow-sm mb-4">
+                                    <iframe src="https://drive.google.com/file/d/1I3AE7uYIbF5KGu1dgYiqUucuj9J9vDUu/preview" width="100%" height="400" type="application/pdf" frameborder="0" class="rounded">
+                                        Ang iyong browser ay hindi sumusuporta sa mga PDF. <a href="https://drive.google.com/file/d/1I3AE7uYIbF5KGu1dgYiqUucuj9J9vDUu/preview" class="text-blue-500 underline">I-download ang PDF dito</a>.
+                                    </iframe>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PT 2 -->
+                    <div class="pt-card bg-white rounded-2xl overflow-hidden shadow-lg border border-gray-100 flex flex-col h-full">
+                        <div class="bg-dturq p-4 text-white flex items-center justify-between">
+                            <h3 class="font-bold text-xl">Performance Task 2</h3>
+                            <span class="bg-white text-dturq text-xs font-bold px-3 py-1 rounded-full">Termino 2</span>
+                        </div>
+                        <div class="p-6 flex-grow flex flex-col">
+                            <h4 class="text-xl font-bold text-gray-800 mb-4">Gawaing Pagganap 2: <br><span class="text-dturq text-lg">Ang Kuwento ni _________</span></h4>
+                            
+                            <div class="bg-dturq-light p-4 rounded-xl flex-grow mb-6 details-scroll overflow-y-auto max-h-[20rem]">
+                                <div class="mb-4">
+                                    <h5 class="font-bold text-gray-800"><i class="fa-solid fa-list-check text-dturq mr-2"></i> Panuto:</h5>
+                                    <p class="text-gray-700 mt-1 leading-relaxed text-sm">Nagbukas ng pagkakataon ang Tinig Lasalyano para maibahagi ang natatanging kuwento ng tunay na buhay ng mga mag-aaral sa ikaapat na baitang. Layunin nitong makapagbigay ng aral at inspirasyon sa komunidad. Bunga nito, kasama ang iyong kapareha, kayo ay naatasang bumuo ng isang 3-5 minutong podcast mula sa naisulat ninyong talambuhay ng sarili. Kinakailangang magkatugma ang mga impormasyong nakasulat sa talambuhay sa mga detalyeng ipahahayag sa podcast. Mahalagang maipamalas dito ang wastong tono, intonasyon, diin, antala, kilos, at ekspresyon ng mukha. Opsyonal ang paggamit ng iskrip.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-auto">
+                                <h5 class="font-bold text-gray-800 mb-2">
+                                    <a href="https://drive.google.com/file/d/1T0kvafy148tMgnt1JjAcwhn8K_bY22YG/preview" target="_blank" class="hover:text-red-500 transition-colors group cursor-pointer" title="Buksan ang PDF sa buong pahina">
+                                        <i class="fa-solid fa-file-pdf text-red-500 mr-2 group-hover:scale-110 transition-transform"></i> Tingnan ang PDF: <i class="fa-solid fa-up-right-from-square text-xs ml-1 opacity-50 group-hover:opacity-100"></i>
+                                    </a>
+                                </h5>
+                                <div class="w-full bg-white rounded-lg border-2 border-dturq p-1 shadow-sm mb-4">
+                                    <iframe src="https://drive.google.com/file/d/1T0kvafy148tMgnt1JjAcwhn8K_bY22YG/preview" width="100%" height="400" type="application/pdf" frameborder="0" class="rounded">
+                                        Ang iyong browser ay hindi sumusuporta sa mga PDF. <a href="https://drive.google.com/file/d/1T0kvafy148tMgnt1JjAcwhn8K_bY22YG/preview" class="text-blue-500 underline">I-download ang PDF dito</a>.
+                                    </iframe>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TERMINO 3 CONTENT -->
+            <section id="term3" class="tab-content">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- PT 1 -->
+                    <div class="pt-card bg-white rounded-2xl overflow-hidden shadow-lg border border-gray-100 flex flex-col h-full">
+                        <div class="bg-dturq p-4 text-white flex items-center justify-between">
+                            <h3 class="font-bold text-xl">Performance Task 1</h3>
+                            <span class="bg-white text-dturq text-xs font-bold px-3 py-1 rounded-full">Termino 3</span>
+                        </div>
+                        <div class="p-6 flex-grow flex flex-col">
+                            <h4 class="text-xl font-bold text-gray-800 mb-4">Gawaing Pagganap 1: <br><span class="text-dturq text-lg">Pagsulat ng Tula</span></h4>
+                            
+                            <div class="bg-dturq-light p-4 rounded-xl flex-grow mb-6 details-scroll overflow-y-auto max-h-[20rem]">
+                                <div class="mb-4">
+                                    <h5 class="font-bold text-gray-800"><i class="fa-solid fa-list-check text-dturq mr-2"></i> Panuto:</h5>
+                                    <p class="text-gray-700 mt-1 leading-relaxed text-sm mb-3">Kayo ay nagsisimulang manunulat ng tula sa inyong paaralan. Bilang pagsuporta ng Yunit ng Filipino sa Buwan ng Sining sa ikaapat na baitang, nagbukas sila ng pagkakataon na makapagtanghal ng orihinal na tula ang mga mag-aaral na nagpapahayag ng mensahe ukol sa mga simbolo ng pagka-Pilipino. Gagamiting batayan ng simbolismong ito ang PT ninyo sa SS.</p>
+                                    <p class="text-gray-700 leading-relaxed text-sm">Bilang paghahanda sa pagtatanghal na ito, tungkulin mong magsulat ng isang orihinal na tula na may anyong malayang taludturan na binubuo ng dalawang saknong at apat na taludtod, taglay ang iba’t ibang elemento ng tula at angkop na gamit ng pandiwa at pang-abay.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-auto">
+                                <h5 class="font-bold text-gray-800 mb-2">
+                                    <a href="https://drive.google.com/file/d/1d6-wHunVv9ls9KdjJJHmbu_1ll1qjxMJ/preview" target="_blank" class="hover:text-red-500 transition-colors group cursor-pointer" title="Buksan ang PDF sa buong pahina">
+                                        <i class="fa-solid fa-file-pdf text-red-500 mr-2 group-hover:scale-110 transition-transform"></i> Tingnan ang PDF: <i class="fa-solid fa-up-right-from-square text-xs ml-1 opacity-50 group-hover:opacity-100"></i>
+                                    </a>
+                                </h5>
+                                <div class="w-full bg-white rounded-lg border-2 border-dturq p-1 shadow-sm mb-4">
+                                    <iframe src="https://drive.google.com/file/d/1d6-wHunVv9ls9KdjJJHmbu_1ll1qjxMJ/preview" width="100%" height="400" type="application/pdf" frameborder="0" class="rounded">
+                                        Ang iyong browser ay hindi sumusuporta sa mga PDF. <a href="https://drive.google.com/file/d/1d6-wHunVv9ls9KdjJJHmbu_1ll1qjxMJ/preview" class="text-blue-500 underline">I-download ang PDF dito</a>.
+                                    </iframe>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PT 2 -->
+                    <div class="pt-card bg-white rounded-2xl overflow-hidden shadow-lg border border-gray-100 flex flex-col h-full">
+                        <div class="bg-dturq p-4 text-white flex items-center justify-between">
+                            <h3 class="font-bold text-xl">Performance Task 2</h3>
+                            <span class="bg-white text-dturq text-xs font-bold px-3 py-1 rounded-full">Termino 3</span>
+                        </div>
+                        <div class="p-6 flex-grow flex flex-col">
+                            <h4 class="text-xl font-bold text-gray-800 mb-4">Gawaing Pagganap 2: <br><span class="text-dturq text-lg">Pagbigkas ng Tula</span></h4>
+                            
+                            <div class="bg-dturq-light p-4 rounded-xl flex-grow mb-6 details-scroll overflow-y-auto max-h-[20rem]">
+                                <div class="mb-4">
+                                    <h5 class="font-bold text-gray-800"><i class="fa-solid fa-list-check text-dturq mr-2"></i> Panuto:</h5>
+                                    <p class="text-gray-700 mt-1 leading-relaxed text-sm mb-3">Kayo ay nagsisimulang manunulat ng tula sa inyong paaralan. Bilang pagsuporta ng Yunit ng Filipino sa Buwan ng Sining sa ikaapat na baitang, nagbukas sila ng pagkakataon na makapagtanghal ng orihinal na tula ang mga mag-aaral na nagpapahayag ng mensahe ukol sa mga simbolo ng pagka-Pilipino. Gagamiting batayan ng simbolismong ito ang PT ninyo sa SS.</p>
+                                    <p class="text-gray-700 leading-relaxed text-sm">Bilang paghahanda sa pagtatanghal na ito, tungkulin mong magsulat ng isang orihinal na tula na may anyong malayang taludturan na binubuo ng dalawang saknong at apat na taludtod, taglay ang iba’t ibang elemento ng tula at angkop na gamit ng pandiwa at pang-abay.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-auto">
+                                <h5 class="font-bold text-gray-800 mb-2">
+                                    <a href="https://drive.google.com/file/d/1d6-wHunVv9ls9KdjJJHmbu_1ll1qjxMJ/preview" target="_blank" class="hover:text-red-500 transition-colors group cursor-pointer" title="Buksan ang PDF sa buong pahina">
+                                        <i class="fa-solid fa-file-pdf text-red-500 mr-2 group-hover:scale-110 transition-transform"></i> Tingnan ang PDF: <i class="fa-solid fa-up-right-from-square text-xs ml-1 opacity-50 group-hover:opacity-100"></i>
+                                    </a>
+                                </h5>
+                                <div class="w-full bg-white rounded-lg border-2 border-dturq p-1 shadow-sm mb-4">
+                                    <iframe src="https://drive.google.com/file/d/1d6-wHunVv9ls9KdjJJHmbu_1ll1qjxMJ/preview" width="100%" height="400" type="application/pdf" frameborder="0" class="rounded">
+                                        Ang iyong browser ay hindi sumusuporta sa mga PDF. <a href="https://drive.google.com/file/d/1d6-wHunVv9ls9KdjJJHmbu_1ll1qjxMJ/preview" class="text-blue-500 underline">I-download ang PDF dito</a>.
+                                    </iframe>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+        
+        <footer class="mt-12 text-center text-dturq font-medium text-sm">
+            &copy; 2026 Filipino 4 Performance Tasks.
+        </footer>
+    </div>
+
+    <!-- JavaScript for Tab Functionality -->
+    <script>
+        function switchTab(tabId) {
+            // 1. Hide all tab contents
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => {
+                content.classList.remove('active');
+            });
+
+            // 2. Remove active styles from all buttons
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-dturq', 'text-white', 'active');
+                btn.classList.add('bg-white', 'text-dturq', 'border-transparent');
+            });
+
+            // 3. Show the selected tab content
+            document.getElementById(tabId).classList.add('active');
+
+            // 4. Add active styles to the clicked button
+            const clickedBtn = document.getElementById('btn-' + tabId);
+            clickedBtn.classList.remove('bg-white', 'text-dturq', 'border-transparent');
+            clickedBtn.classList.add('bg-dturq', 'text-white', 'active');
+        }
+    </script>
+</body>
+</html>
